@@ -1,7 +1,7 @@
 <template>
   <section>
     <header class="admin-page-heading">
-      <div><p class="eyebrow">ADMIN WORKSPACE</p><h1>콘텐츠 운영</h1></div>
+      <div><h1>콘텐츠 운영</h1></div>
       <p>분류 체계에서 시작해 근거 문서와 평가 문제를 공개합니다.</p>
     </header>
     <div class="admin-flow" aria-label="콘텐츠 공개 순서">

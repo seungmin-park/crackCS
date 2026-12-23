@@ -5,6 +5,7 @@ import { presentRequestError, type RequestErrorPresentation } from "@/presentati
 import { computed, onBeforeUnmount, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { fetchMyAnswers, type AnswerResponse } from "@/api/answers";
+import GradeMark from "@/components/GradeMark.vue";
 import QuestionState from "@/components/QuestionState.vue";
 import { presentEvaluation } from "@/presentation/evaluationPresentation";
 
@@ -57,7 +58,6 @@ onBeforeUnmount(() => {
 <template>
   <main class="page-shell history-shell">
     <header class="page-intro">
-      <p class="eyebrow">학습 기록</p>
       <h1>내 답변 이력</h1>
       <p>제출한 설명과 평가 결과를 다시 확인하세요.</p>
     </header>
@@ -74,6 +74,7 @@ onBeforeUnmount(() => {
     <ol v-else class="answer-history-list">
       <li v-for="answer in answers" :key="answer.answerId">
         <RouterLink :to="{ name: 'answer-detail', params: { answerId: answer.answerId } }">
+          <span class="mark-slot"><GradeMark :status="answer.evaluation.status" :verdict="answer.evaluation.verdict" /></span>
           <div>
             <span>{{ new Date(answer.submittedAt).toLocaleDateString('ko-KR') }}</span>
             <strong>{{ answer.questionContent }}</strong>

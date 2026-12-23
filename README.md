@@ -8,7 +8,7 @@
 >
 > 현재 상태: GCP VM에 배포해 운영 중입니다. 로컬 기본 실행은 비용이 들지 않는 모의 평가를 사용하며, 실제 GPT 평가는 별도로 활성화해야 합니다. 콘텐츠의 사람 검수와 참가자 파일럿은 아직 진행하지 않았습니다.
 
-![CrackCS 문제집 화면](docs/changes/2026-09-06-ui/assets/implemented/library-light.jpg)
+![CrackCS 문제집 화면](docs/changes/2026-12-23-answer-sheet-ui/assets/library.png)
 
 ## 왜 만들었나요?
 

@@ -13,21 +13,17 @@ const menuOpen = ref(false);
 const menuToggle = ref<HTMLButtonElement>();
 const navigation = ref<HTMLElement>();
 const learnerWorkspace = computed(() => currentMember.value?.role === "USER");
-const pageTitle = computed(() => {
-  const path = router.currentRoute?.value.path ?? "/";
-  if (path.startsWith("/questions/")) return "답변 작성";
-  if (path.startsWith("/answers/")) return "평가 결과";
-  return (
-    (
-      {
-        "/": "오늘의 학습",
-        "/questions": "문제집",
-        "/knowledge-map": "지식 지도",
-        "/answers": "답변 이력",
-        "/about": "서비스 소개",
-      } as Record<string, string>
-    )[path] ?? "CrackCS"
-  );
+const learnerTabs = [
+  { path: "/", label: "학습 홈", iconPath: "M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z" },
+  { path: "/questions", label: "문제집", iconPath: "M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM9 8h6M9 12h6M9 16h3" },
+  { path: "/knowledge-map", label: "지식 지도", iconPath: "M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM9 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM9 6.8l6 1.5M7 9l1.2 6M16 11.300l-5 4.500" },
+  { path: "/answers", label: "답변 이력", iconPath: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3.500 2" },
+];
+const currentTabPath = computed(() => {
+  const path = router.currentRoute?.value.path;
+  return learnerTabs.find((tab) =>
+    tab.path === "/" ? path === "/" : path === tab.path || path?.startsWith(`${tab.path}/`),
+  )?.path;
 });
 let previousOverflow = "";
 let mobileNavigationMedia: MediaQueryList | undefined;
@@ -126,6 +122,7 @@ async function handleLogout() {
         ><span>crackcs<span class="brand-dot">.</span></span>
       </RouterLink>
       <button
+        v-if="!learnerWorkspace"
         ref="menuToggle"
         class="navigation-toggle"
         type="button"
@@ -147,14 +144,20 @@ async function handleLogout() {
         >
           <template v-if="currentMember">
             <span class="member-caption">{{ currentMember.nickname }}</span>
-            <template v-if="currentMember.role === 'USER'">
-              <RouterLink to="/">학습 홈</RouterLink>
-              <RouterLink to="/questions">문제집</RouterLink>
-              <RouterLink to="/knowledge-map">지식 지도</RouterLink>
-            </template>
-            <RouterLink v-if="currentMember.role === 'USER'" to="/answers"
-              >답변 이력</RouterLink
-            >
+            <div v-if="learnerWorkspace" class="tab-links">
+              <RouterLink
+                v-for="tab in learnerTabs"
+                :key="tab.path"
+                :to="tab.path"
+                :class="{ 'is-current': currentTabPath === tab.path }"
+                :aria-current="currentTabPath === tab.path ? 'page' : undefined"
+              >
+                <svg class="tab-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path :d="tab.iconPath" />
+                </svg>
+                <span>{{ tab.label }}</span>
+              </RouterLink>
+            </div>
             <RouterLink v-if="currentMember.role === 'ADMIN'" to="/admin"
               >관리</RouterLink
             >
@@ -179,17 +182,6 @@ async function handleLogout() {
       </div>
     </header>
     <div class="workspace-body">
-      <div v-if="learnerWorkspace" class="workspace-topbar">
-        <span
-          >나의 학습 공간 <span aria-hidden="true">/</span>
-          <strong>{{ pageTitle }}</strong></span
-        ><span class="workspace-member"
-          ><span class="avatar" aria-hidden="true">{{
-            currentMember?.nickname.slice(0, 1)
-          }}</span
-          >{{ currentMember?.nickname }}</span
-        >
-      </div>
       <div id="main-content" tabindex="-1"><RouterView /></div>
       <footer class="app-footer">
         <RouterLink to="/about">crackCS · 서비스 소개</RouterLink><span>한 질문씩, 내 언어로.</span>

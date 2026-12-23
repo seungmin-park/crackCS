@@ -6,6 +6,7 @@ import RequestFailure from "@/components/RequestFailure.vue";
 import { presentRequestError, type RequestErrorPresentation } from "@/presentation/requestErrorPresentation";
 
 import EvaluationPanel from "@/components/EvaluationPanel.vue";
+import GradeMark from "@/components/GradeMark.vue";
 import FollowUpQuestionPanel from "@/components/FollowUpQuestionPanel.vue";
 
 const route = useRoute();
@@ -83,7 +84,13 @@ onBeforeUnmount(() => { disposed = true; generation++; cancelTimer(); });
     <p v-if="loading" role="status" aria-busy="true">답변을 불러오는 중…</p>
     <template v-if="answer">
       <article class="answer-detail-grid">
-        <section class="answer-copy"><p class="eyebrow">질문</p><h1>{{ answer.questionContent }}</h1><p class="submitted-at">{{ new Date(answer.submittedAt).toLocaleString('ko-KR') }}</p><h2>내 답변</h2><p class="answer-content">{{ answer.content }}</p></section>
+        <section class="answer-copy">
+          <GradeMark :status="answer.evaluation.status" :verdict="answer.evaluation.verdict" animated />
+          <h1>{{ answer.questionContent }}</h1>
+          <p class="submitted-at">{{ new Date(answer.submittedAt).toLocaleString('ko-KR') }}</p>
+          <h2>내 답변</h2>
+          <p class="answer-content">{{ answer.content }}</p>
+        </section>
         <EvaluationPanel :evaluation="answer.evaluation" />
       </article>
       <FollowUpQuestionPanel v-if="evaluationComplete" :answer-id="answer.answerId" />

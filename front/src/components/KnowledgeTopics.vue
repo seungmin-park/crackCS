@@ -15,7 +15,7 @@ const date = (value: string) => {
 
 <template>
   <QuestionState v-if="!topics.length" kind="empty" title="아직 학습할 개념이 없어요" description="학습 자료가 준비되면 이곳에 표시됩니다." />
-  <div v-else class="knowledge-topics">
+  <div v-else class="knowledge-topics" :class="{ 'with-concepts': details }">
     <article v-for="topic in topics" :key="topic.topicId" class="knowledge-topic">
       <header class="section-heading">
         <h3>{{ topic.topicName }}</h3>
