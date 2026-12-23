@@ -79,7 +79,7 @@ onBeforeUnmount(() => { disposed = true; generation++; cancelTimer(); });
 
 <template>
   <main class="page-shell answer-detail-shell">
-    <RouterLink class="back-link" to="/answers">← 답변 이력</RouterLink>
+    <RouterLink class="back-link" to="/answers">답변 이력</RouterLink>
     <RequestFailure v-if="error" :failure="error" title="답변을 불러오지 못했어요" @retry="loadAnswer()" />
     <p v-if="loading" role="status" aria-busy="true">답변을 불러오는 중…</p>
     <template v-if="answer">

@@ -106,17 +106,9 @@
   @extend %ruled;
   width: 100%;
   min-height: 20rem;
-  padding: 0.5rem 1.25rem;
-  border: 1px solid var(--control-border);
-  border-radius: var(--radius-control);
-  color: var(--ink);
-  background-color: var(--input);
+  padding: 0.5rem 1rem;
   background-position: 0 0.5rem;
   background-attachment: local;
-  resize: vertical;
-}
-.answer-form textarea:focus-visible {
-  outline-offset: -1px;
 }
 .answer-form-meta {
   display: flex;
@@ -339,7 +331,6 @@
   .answer-form textarea {
     height: 14.5rem;
     min-height: 10rem;
-    padding-inline: 1rem;
   }
   // 좁은 화면에서는 쓰기가 먼저다. 순서 안내는 제목 두 줄로 줄인다.
   .thinking-guide p {

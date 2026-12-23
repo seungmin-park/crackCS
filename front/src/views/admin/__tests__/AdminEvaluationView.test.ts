@@ -44,6 +44,18 @@ describe("관리자 평가 검토 화면", () => {
     expect(wrapper.text()).toContain("프로그램 실행 인스턴스");
   });
 
+  it("선택한 평가를 목록에서 선택된 항목으로 표시한다", async () => {
+    const wrapper = mount(AdminEvaluationView);
+    await flushPromises();
+    const evaluationButton = wrapper.get('[data-evaluation-id="9"]');
+    expect(evaluationButton.attributes("aria-pressed")).toBe("false");
+
+    await evaluationButton.trigger("click");
+    await flushPromises();
+
+    expect(evaluationButton.attributes("aria-pressed")).toBe("true");
+  });
+
   it("범위를 벗어난 평가 page를 마지막 유효 page로 replace한다", async () => {
     route.query = { page: "4", status: "FAILED" };
     fetchAdminEvaluations.mockResolvedValueOnce({ content: [], page: 4, size: 20, totalElements: 35, totalPages: 2 });

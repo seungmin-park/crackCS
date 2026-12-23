@@ -1,0 +1,96 @@
+// 누를 수 있는 모든 것의 상태 규칙. 각 요소는 바탕색(--fill)만 정하고,
+// 올렸을 때와 눌렀을 때는 같은 비율로 짙어진다. 선택은 --fill을 --tint로 바꾼다.
+@mixin pressable($fill: transparent, $shade: var(--ink)) {
+  --fill: #{$fill};
+  background-color: var(--fill);
+  transition:
+    background-color 200ms var(--ease),
+    transform 200ms var(--ease);
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      background-color: color-mix(in srgb, var(--fill), #{$shade} 6%);
+    }
+  }
+  &:active:not(:disabled) {
+    background-color: color-mix(in srgb, var(--fill), #{$shade} 14%);
+    transition-duration: 60ms;
+  }
+}
+@mixin selected {
+  --fill: var(--tint);
+  color: var(--accent);
+  font-weight: 600;
+}
+// 채워진 버튼만 살짝 눌려 들어간다. 행·메뉴·탭은 색만 바뀐다.
+@mixin button($fill, $color, $shade: var(--ink)) {
+  @include pressable($fill, $shade);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: var(--control-height);
+  padding: 0.5rem 1.25rem;
+  border: 0;
+  border-radius: var(--radius-control);
+  color: $color;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  &:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+}
+// 상단 막대·사이드바·관리자 메뉴의 한 항목.
+@mixin navigation-item {
+  @include pressable;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: var(--control-height);
+  padding: 0 0.75rem;
+  border: 0;
+  border-radius: var(--radius-control);
+  color: var(--ink);
+  font-size: 0.9375rem;
+  text-align: left;
+  white-space: nowrap;
+}
+// 펼친 메뉴와 그 안의 항목. 테마 메뉴와 드롭다운이 함께 쓴다.
+@mixin menu-surface {
+  padding: 0.375rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+@mixin menu-item {
+  @include pressable;
+  min-height: var(--control-height);
+  padding: 0 0.625rem;
+  border: 0;
+  border-radius: 0.625rem;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  text-align: left;
+}
+@mixin glyph($path, $size) {
+  flex-shrink: 0;
+  width: $size;
+  height: $size;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='#{$path}'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='#{$path}'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+// 화살표는 이 모양 하나만 쓴다. 방향은 rotate로 바꾼다.
+@mixin chevron {
+  @include glyph("m1.5 4 4.5 4.5L10.5 4", 0.75rem);
+  color: var(--muted);
+  transition: rotate 200ms var(--ease);
+}
+@mixin checkmark {
+  @include glyph("m1.5 6.5 3 3 6-7", 0.875rem);
+  color: var(--accent);
+}

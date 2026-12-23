@@ -124,7 +124,7 @@ async function submitSignUp() {
 
         <p v-if="generalError" class="form-alert" role="alert">{{ generalError }}</p>
 
-        <button class="auth-submit" type="submit" :disabled="submitting">
+        <button class="primary-button auth-submit" type="submit" :disabled="submitting">
           {{ submitting ? "계정을 만들고 있어요" : "회원가입하기" }}
         </button>
       </form>

@@ -75,7 +75,7 @@ onBeforeUnmount(() => { disposed = true; loadGeneration++; });
     <RequestFailure v-if="loadError" :failure="loadError" title="회원 목록을 불러오지 못했습니다." retry-key="list" @retry="loadMembers" />
     <p v-if="loading" role="status" aria-busy="true" class="admin-loading">회원을 불러오는 중…</p>
     <p v-else-if="!loadError && !members.length" role="status">조건에 맞는 회원이 없습니다.</p>
-    <ul v-else-if="!loadError" class="admin-list"><li v-for="member in members" :key="member.id"><div><strong>{{ member.nickname }}</strong><small>#{{ member.id }} · {{ member.role }} · {{ member.status }}</small></div><select :value="member.status" :disabled="feedback.submitting.value" @change="changeMemberStatus(member, ($event.target as HTMLSelectElement).value as MemberStatus)"><option>ACTIVE</option><option>BLOCKED</option><option>WITHDRAWN</option></select></li></ul>
+    <ul v-else-if="!loadError" class="admin-list"><li v-for="member in members" :key="member.id"><div><strong>{{ member.nickname }}</strong><small>#{{ member.id }} · {{ member.role }} · {{ member.status }}</small></div><select :value="member.status" :aria-label="`${member.nickname} 상태`" :disabled="feedback.submitting.value" @change="changeMemberStatus(member, ($event.target as HTMLSelectElement).value as MemberStatus)"><option>ACTIVE</option><option>BLOCKED</option><option>WITHDRAWN</option></select></li></ul>
     <AdminPagination v-if="!loading && !loadError" :page="page" :total-pages="totalPages" :total-elements="totalElements" @change="changePage" />
   </section>
 </template>

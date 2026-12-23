@@ -92,7 +92,7 @@ onBeforeUnmount(() => { listGeneration++; detailGeneration++; });
     <div v-else-if="!listError" class="admin-editor-layout">
       <p v-if="!evaluations.length" role="status">조건에 맞는 평가가 없습니다.</p>
       <ul v-else class="admin-list selectable"><li v-for="evaluation in evaluations" :key="evaluation.evaluationId">
-        <button type="button" :data-evaluation-id="evaluation.evaluationId" @click="selectEvaluation(evaluation.evaluationId)">
+        <button class="row-button" type="button" :data-evaluation-id="evaluation.evaluationId" :aria-pressed="selectedEvaluationId === evaluation.evaluationId" @click="selectEvaluation(evaluation.evaluationId)">
           <strong>#{{ evaluation.evaluationId }} · {{ evaluation.status }}</strong><small>{{ evaluation.failureCode || "판정 검토" }}</small>
         </button>
       </li></ul>

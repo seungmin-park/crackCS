@@ -90,7 +90,7 @@ async function submitLogin() {
 
         <p v-if="errorMessage" class="form-alert" role="alert">{{ errorMessage }}</p>
 
-        <button class="auth-submit" type="submit" :disabled="submitting">
+        <button class="primary-button auth-submit" type="submit" :disabled="submitting">
           {{ submitting ? "확인하고 있어요" : "로그인" }}
         </button>
       </form>

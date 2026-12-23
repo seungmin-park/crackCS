@@ -67,7 +67,7 @@ onBeforeUnmount(() => {
   <main class="library-layout">
     <aside class="library-sidebar" aria-label="문제 난이도">
       <div class="library-filters">
-        <button v-for="filter in filters" :key="filter.value ?? 'all'" type="button"
+        <button class="segment-button" v-for="filter in filters" :key="filter.value ?? 'all'" type="button"
           :data-filter="filter.value ?? 'all'" :aria-pressed="difficulty === filter.value"
           @click="changeDifficultyFilter(filter.value)">
           {{ filter.title }}
@@ -99,15 +99,15 @@ onBeforeUnmount(() => {
               <h3>{{ question.content }}</h3>
               <span class="question-topic">{{ question.topic.name }}</span>
               <span class="difficulty-pill" :data-difficulty="question.difficulty">{{ difficultyLabel(question.difficulty) }}</span>
-              <span class="question-arrow" aria-hidden="true" />
+              <span class="chevron question-arrow" aria-hidden="true" />
             </RouterLink>
           </li>
         </ol>
       </template>
       <nav v-if="!failed && questionPage && questionPage.totalPages > 1" class="pagination" aria-label="문제 목록 페이지">
-        <button type="button" aria-label="이전 페이지" :disabled="loading || page === 0" @click="goToPage(page - 1)">← 이전</button>
+        <button class="secondary-button" type="button" aria-label="이전 페이지" :disabled="loading || page === 0" @click="goToPage(page - 1)">이전</button>
         <span aria-live="polite">{{ page + 1 }} / {{ questionPage.totalPages }}</span>
-        <button type="button" aria-label="다음 페이지" :disabled="loading || page + 1 >= questionPage.totalPages" @click="goToPage(page + 1)">다음 →</button>
+        <button class="secondary-button" type="button" aria-label="다음 페이지" :disabled="loading || page + 1 >= questionPage.totalPages" @click="goToPage(page + 1)">다음</button>
       </nav>
       <div class="library-footnote"><p>정의를 떠올리고, 차이를 짚고, 예시를 연결해 보세요.<br /><span>짧아도 괜찮습니다. 설명할 수 있는 만큼부터 시작하세요.</span></p></div>
     </section>

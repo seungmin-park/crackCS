@@ -114,7 +114,7 @@ onBeforeUnmount(() => {
         <path :d="selectedOption.iconPath" />
       </svg>
       <span>{{ selectedOption.label }}</span>
-      <svg class="theme-chevron" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4" /></svg>
+      <span class="chevron" aria-hidden="true" />
     </button>
     <div v-if="menuOpen" :id="menuId" ref="menu" class="theme-menu" role="menu" aria-label="화면 테마 선택">
       <button v-for="(option, index) in themeOptions" :key="option.value"
@@ -123,7 +123,7 @@ onBeforeUnmount(() => {
         @click="chooseTheme(option.value)" @keydown="handleOptionKeydown($event, index)">
         <svg class="theme-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path :d="option.iconPath" /></svg>
         <span>{{ option.label }}</span>
-        <svg class="theme-check" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 8 3 3 7-7" /></svg>
+        <span class="theme-check" aria-hidden="true" />
       </button>
     </div>
   </div>

@@ -17,6 +17,7 @@ const pairs: [string, string, number][] = [
   ["success", "success-bg", 4.5], ["warning", "warning-bg", 4.5], ["danger", "danger-bg", 4.5],
   ["control-border", "input", 3], ["focus", "surface", 3], ["focus", "paper", 3],
   ["danger", "surface", 4.5], ["danger", "input", 3], ["accent", "subtle", 4.5],
+  ["accent", "tint", 4.5], ["ink", "tint", 7], ["muted", "tint", 4.5],
   ["mark", "surface", 4.5], ["control-border", "surface", 3], ["control-border", "subtle", 3],
 ];
 

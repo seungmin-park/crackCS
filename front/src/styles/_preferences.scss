@@ -31,4 +31,7 @@
     transition-property: opacity !important;
     transition-duration: 150ms !important;
   }
+  :is(.primary-button, .secondary-button, .header-join):active {
+    transform: none !important;
+  }
 }

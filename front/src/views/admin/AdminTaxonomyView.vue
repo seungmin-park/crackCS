@@ -164,10 +164,10 @@ onBeforeUnmount(() => { disposed = true; loadGeneration++; relationGeneration++;
           <label>상위 Topic<select v-model="topicForm.parentId"><option value="">없음</option><option v-for="topic in topicOptions.filter(candidate => candidate.active && candidate.id !== topicEditingId)" :key="topic.id" :value="topic.id">{{ topic.name }}</option></select></label>
           <label>코드<input v-model="topicForm.code" required /><small>{{ feedback.fieldErrors.value.code }}</small></label>
           <label>이름<input v-model="topicForm.name" required /><small>{{ feedback.fieldErrors.value.name }}</small></label>
-          <button class="admin-primary" :disabled="feedback.submitting.value">{{ topicEditingId ? "Topic 수정" : "Topic 등록" }}</button>
+          <button class="primary-button" :disabled="feedback.submitting.value">{{ topicEditingId ? "Topic 수정" : "Topic 등록" }}</button>
         </form>
         <p v-if="!topics.length" role="status">조건에 맞는 주제가 없습니다.</p>
-        <ul v-else class="admin-list"><li v-for="topic in topics" :key="topic.id" :class="{ inactive: !topic.active }"><div><strong>{{ topic.name }}</strong><small>{{ topic.code }} · {{ topic.active ? "ACTIVE" : "INACTIVE" }}</small></div><div><button :disabled="feedback.submitting.value" @click="editTopic(topic)">편집</button><button v-if="topic.active" :disabled="feedback.submitting.value" @click="deactivate('topic', topic.id)">비활성화</button></div></li></ul>
+        <ul v-else class="admin-list"><li v-for="topic in topics" :key="topic.id" :class="{ inactive: !topic.active }"><div><strong>{{ topic.name }}</strong><small>{{ topic.code }} · {{ topic.active ? "ACTIVE" : "INACTIVE" }}</small></div><div><button class="secondary-button" :disabled="feedback.submitting.value" @click="editTopic(topic)">편집</button><button class="secondary-button" v-if="topic.active" :disabled="feedback.submitting.value" @click="deactivate('topic', topic.id)">비활성화</button></div></li></ul>
         <AdminPagination v-if="!loading && !loadError" :page="topicPage" :total-pages="topicTotalPages" :total-elements="topicTotalElements" data-page-key="topicPage" @change="changePage('topicPage', $event)" />
       </section>
       <section class="admin-panel">
@@ -176,10 +176,10 @@ onBeforeUnmount(() => { disposed = true; loadGeneration++; relationGeneration++;
           <label>Topic<select v-model="conceptForm.topicId" required><option value="" disabled>선택</option><option v-for="topic in topicOptions.filter(candidate => candidate.active)" :key="topic.id" :value="topic.id">{{ topic.name }}</option></select></label>
           <label>코드<input v-model="conceptForm.code" required /></label><label>이름<input v-model="conceptForm.name" required /></label>
           <label>설명<textarea v-model="conceptForm.description" rows="3" /></label>
-          <button class="admin-primary" :disabled="feedback.submitting.value">{{ conceptEditingId ? "Concept 수정" : "Concept 등록" }}</button>
+          <button class="primary-button" :disabled="feedback.submitting.value">{{ conceptEditingId ? "Concept 수정" : "Concept 등록" }}</button>
         </form>
         <p v-if="!concepts.length" role="status">조건에 맞는 개념이 없습니다.</p>
-        <ul v-else class="admin-list"><li v-for="concept in concepts" :key="concept.id" :class="{ inactive: !concept.active }"><div><strong>{{ concept.name }}</strong><small>{{ concept.code }} · {{ concept.active ? "ACTIVE" : "INACTIVE" }}</small></div><div><button :disabled="feedback.submitting.value" @click="editConcept(concept)">편집</button><button v-if="concept.active" :disabled="feedback.submitting.value" @click="deactivate('concept', concept.id)">비활성화</button></div></li></ul>
+        <ul v-else class="admin-list"><li v-for="concept in concepts" :key="concept.id" :class="{ inactive: !concept.active }"><div><strong>{{ concept.name }}</strong><small>{{ concept.code }} · {{ concept.active ? "ACTIVE" : "INACTIVE" }}</small></div><div><button class="secondary-button" :disabled="feedback.submitting.value" @click="editConcept(concept)">편집</button><button class="secondary-button" v-if="concept.active" :disabled="feedback.submitting.value" @click="deactivate('concept', concept.id)">비활성화</button></div></li></ul>
         <AdminPagination v-if="!loading && !loadError" :page="conceptPage" :total-pages="conceptTotalPages" :total-elements="conceptTotalElements" data-page-key="conceptPage" @change="changePage('conceptPage', $event)" />
       </section>
     </div>

@@ -1,3 +1,5 @@
+@use "interaction" as *;
+
 .landing-wrap {
   max-width: 70rem;
   margin: auto;
@@ -143,12 +145,13 @@
   border-top: 1px solid var(--line);
 }
 .landing-faq summary {
+  @include pressable;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
   min-height: 3.5rem;
-  padding: 0.75rem 1.5rem;
+  padding: 0.75rem 1.25rem;
   cursor: pointer;
   font-weight: 600;
   list-style: none;
@@ -162,20 +165,14 @@
 }
 .landing-faq summary::after {
   content: "";
-  flex-shrink: 0;
-  width: 0.5rem;
-  height: 0.5rem;
-  border-right: 2px solid var(--control-border);
-  border-bottom: 2px solid var(--control-border);
-  transform: rotate(45deg);
-  transition: transform 200ms var(--ease);
+  @include chevron;
 }
 .landing-faq details[open] summary::after {
-  transform: rotate(-135deg);
+  rotate: 180deg;
 }
 .landing-faq details p {
   max-width: 44rem;
-  padding: 0 1.5rem 1.25rem;
+  padding: 0.5rem 1.25rem 1.25rem;
   color: var(--muted);
 }
 .final-cta {
@@ -228,6 +225,12 @@
   }
 }
 @media (max-width: 760px) {
+  .landing-faq summary {
+    padding-inline: 1rem;
+  }
+  .landing-faq details p {
+    padding-inline: 1rem;
+  }
   .landing-wrap {
     padding: 0 1rem;
   }
