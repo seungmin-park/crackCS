@@ -1,37 +1,18 @@
-.primary-button,
-.auth-submit,
-.answer-form-meta button,
-.pending-submission button,
-.pagination button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-height: 2.75rem;
-  padding: 0.5rem 1.25rem;
-  border: 0;
-  border-radius: var(--radius-control);
-  background: var(--primary);
-  color: var(--on-primary);
-  font-size: 1rem;
-  font-weight: 600;
-  white-space: nowrap;
+@use "interaction" as *;
+
+.primary-button {
+  @include button(var(--primary), var(--on-primary), #000);
 }
-.pagination button {
-  background: var(--subtle);
-  color: var(--accent);
+.secondary-button {
+  @include button(var(--tint), var(--accent));
 }
-// 눌린 순간 바로 반응하고, 떼면 부드럽게 돌아온다.
-:is(.primary-button, .auth-submit, .answer-form-meta button, .pending-submission button, .pagination button, .header-join, .library-filters button) {
-  transition:
-    transform 200ms var(--ease),
-    opacity 200ms var(--ease);
-}
-:is(.primary-button, .auth-submit, .answer-form-meta button, .pending-submission button, .pagination button, .header-join, .library-filters button):active:not(:disabled),
+// 버튼 모양이 링크 안에 있으면 링크 전체의 상태를 따른다.
 .recommendation-link:active .primary-button {
+  background-color: color-mix(in srgb, var(--primary), #000 14%);
   transform: scale(0.97);
-  opacity: 0.85;
-  transition-duration: 60ms;
+}
+.chevron {
+  @include chevron;
 }
 .text-link,
 .back-link,
@@ -50,11 +31,23 @@
 .back-link {
   display: inline-flex;
   align-items: center;
-  min-height: 2.75rem;
+  gap: 0.25rem;
+  min-height: var(--control-height);
   margin: -0.75rem 0 0.75rem;
 }
+.back-link::before {
+  content: "";
+  @include chevron;
+  // 돌린 화살표의 빈 여백만큼 당겨 본문 왼쪽 선에 맞춘다.
+  margin-left: -0.25rem;
+  color: inherit;
+  rotate: 90deg;
+}
+:is(.text-link, .back-link, .detail-bottom a, .follow-up-status a, .auth-switch a, .app-footer a, .brand):active {
+  opacity: 0.6;
+}
 @media (hover: hover) {
-  :is(.text-link, .back-link, .detail-bottom a, .follow-up-status a, .auth-switch a):hover {
+  :is(.text-link, .back-link, .detail-bottom a, .follow-up-status a, .auth-switch a, .app-footer a):hover {
     text-decoration: underline;
     text-underline-offset: 0.2em;
   }
@@ -144,19 +137,112 @@
   font-size: 0.9375rem;
   font-weight: 600;
 }
-.form-field input {
+// 라벨 안에 있어도 라벨의 굵기를 물려받지 않는다.
+input,
+select,
+textarea {
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+// 글을 쓰거나 고르는 칸은 어느 화면에서나 같은 높이·여백·상태를 쓴다.
+:where(input:not([type="checkbox"]), select, textarea) {
   width: 100%;
   min-width: 0;
-  min-height: 3rem;
-  padding: 0.625rem 1rem;
+  min-height: var(--control-height);
+  padding: 0.5rem 1rem;
   border: 1px solid var(--control-border);
   border-radius: var(--radius-control);
-  background: var(--input);
+  background-color: var(--input);
   color: var(--ink);
-  font-size: 1rem;
+  transition: border-color 200ms var(--ease);
 }
-.form-field input[aria-invalid="true"] {
+:where(input:not([type="checkbox"]), select, textarea):focus-visible {
+  outline-offset: -1px;
+}
+:where(input, select, textarea):disabled {
+  border-color: var(--line);
+  background-color: var(--subtle);
+  color: var(--muted);
+  cursor: not-allowed;
+  opacity: 1;
+}
+:where(input, textarea, select)[aria-invalid="true"] {
   border-color: var(--danger);
+}
+@media (hover: hover) {
+  :where(input:not([type="checkbox"]), select, textarea):hover:not(:disabled, [aria-invalid="true"]) {
+    border-color: var(--ink);
+  }
+}
+:where(input[type="checkbox"]) {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  cursor: pointer;
+}
+:where(textarea) {
+  resize: vertical;
+}
+:where(select) {
+  appearance: none;
+  padding-right: 2.5rem;
+  background-image: var(--select-chevron);
+  background-position: right 1rem center;
+  background-size: 0.75rem;
+  background-repeat: no-repeat;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+// 지원하는 브라우저에서는 펼친 목록도 테마 메뉴와 같은 모양이다. 나머지는 시스템 목록을 쓴다.
+@supports (appearance: base-select) {
+  select,
+  select::picker(select) {
+    appearance: base-select;
+  }
+  select {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-right: 1rem;
+    overflow: hidden;
+    background-image: none;
+  }
+  select::picker-icon {
+    content: "";
+    @include chevron;
+  }
+  select:open::picker-icon {
+    rotate: 180deg;
+  }
+  select::picker(select) {
+    @include menu-surface;
+    min-width: max(anchor-size(width), 10rem);
+    max-width: min(26rem, calc(100vw - 2rem));
+    max-height: 20rem;
+    margin-block: 0.5rem;
+  }
+  select option {
+    @include menu-item;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    white-space: normal;
+  }
+  select option:disabled {
+    color: var(--muted);
+  }
+  select option::checkmark {
+    content: "";
+    @include checkmark;
+    order: 1;
+  }
+  select option:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: -3px;
+  }
 }
 .field-help {
   color: var(--muted);

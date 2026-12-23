@@ -52,7 +52,7 @@ onBeforeUnmount(() => { disposed = true; generation++; });
 
 <template>
   <main class="page-shell detail-shell">
-    <RouterLink class="back-link" :to="{ path: '/questions', query: route.query }">← 문제 목록</RouterLink>
+    <RouterLink class="back-link" :to="{ path: '/questions', query: route.query }">문제 목록</RouterLink>
 
     <section v-if="loading" class="detail-card" role="status" aria-busy="true" aria-label="문제를 불러오는 중">
       <div class="skeleton-line short" />
@@ -87,11 +87,11 @@ onBeforeUnmount(() => { disposed = true; generation++; });
       <form v-if="currentMember?.role === 'USER'" class="answer-form" @submit.prevent="handleSubmit(false)">
         <label for="answer-content">내 답변</label>
         <textarea id="answer-content" v-model="submission.content.value" maxlength="10000" rows="9" placeholder="외운 문장보다 이해한 내용을 자신의 언어로 설명해 보세요." />
-        <div class="answer-form-meta"><span>{{ submission.content.value.length.toLocaleString() }} / 10,000자</span><button type="submit" :disabled="!submission.canSubmit.value">{{ submission.submitting.value ? "제출 중…" : "답변 제출" }}</button></div>
+        <div class="answer-form-meta"><span>{{ submission.content.value.length.toLocaleString() }} / 10,000자</span><button class="primary-button" type="submit" :disabled="!submission.canSubmit.value">{{ submission.submitting.value ? "제출 중…" : "답변 제출" }}</button></div>
         <p v-if="submission.error.value" class="form-error" role="alert">{{ submission.error.value }}</p>
         <div v-if="submission.pendingPayload.value" class="pending-submission">
           <p>결과가 확인되지 않은 제출이 있습니다. 당시 답변을 그대로 다시 확인할 수 있습니다.</p>
-          <button type="button" :disabled="submission.submitting.value" @click="handleSubmit(true)">같은 답변으로 다시 확인</button>
+          <button class="primary-button" type="button" :disabled="submission.submitting.value" @click="handleSubmit(true)">같은 답변으로 다시 확인</button>
         </div>
       </form>
       <div class="detail-bottom"><span>설명이 막히는 부분이 다음에 공부할 지점입니다.</span><RouterLink :to="{ path: '/questions', query: route.query }">다른 문제 살펴보기</RouterLink></div>

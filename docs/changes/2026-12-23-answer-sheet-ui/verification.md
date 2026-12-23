@@ -24,10 +24,21 @@
                                        이력·학습 홈에 같은 표시
 ```
 
+## 조작 요소 규칙
+
+- 배경: 첫 배포 뒤 버튼 높이 36~48px, 브라우저 기본 드롭다운 화살표, 일부 버튼에만 있는 누름 반응 발견
+- 버튼: `primary-button`, `secondary-button` 두 종류. 높이 44px, 모서리 12px, 좌우 20px
+- 입력·드롭다운: 높이 44px, 모서리 12px, 좌우 16px. 드롭다운 화살표도 오른쪽 끝에서 16px
+- 목록 행·FAQ: 좌우 20px, 760px 이하 16px. 오른쪽 화살표의 보이는 끝도 같은 선
+- 화살표: 한 모양만 사용. 펼침은 180도 회전, 이동은 옆 방향
+- 상태: 올림 6%, 누름 14%로 바탕색 변화. 채워진 버튼만 0.97배 축소. 선택은 `--tint` 바탕 + 파란 글자
+- 펼친 목록: 테마 메뉴와 드롭다운이 같은 표면·항목·체크 표시 사용. `appearance: base-select` 미지원 브라우저는 시스템 목록 사용
+- 새 버튼: `tests/controls.test.ts`가 정해진 종류에 속하는지 검사
+
 ## 책임
 
 - 판정 분류: `evaluationPresentation`. 표시 모양: `GradeMark.vue`
-- 스타일: `_tokens`(색·크기), `_base`, `_shell`(이동), `_controls`, `_sheet`(답안지·채점), `_learning`, `_auth`, `_landing`, `_admin`, `_preferences`(접근성 설정)
+- 스타일: `_tokens`(색·크기), `_interaction`(상태·메뉴·화살표 공통 규칙), `_base`, `_shell`(이동), `_controls`, `_sheet`(답안지·채점), `_learning`, `_auth`, `_landing`, `_admin`, `_preferences`(접근성 설정)
 - API·DB·패키지 변경 없음
 
 ## 검증
@@ -35,15 +46,17 @@
 - RED: 학습자 탭·현재 위치 테스트 4개 실패, `GradeMark` 부재로 채점 표시 테스트 실패 확인
 - 대비: 기존 7:1·4.5:1·3:1 기준 유지. 보조 글자 2쌍 미달을 색 수정으로 해결, 채점 색 검사 추가. 토큰 파일 이동에 따라 검사 경로만 변경
 - 공용 검사: `bash scripts/verify.sh frontend`, `bash scripts/verify.sh docs`
-- 화면: Chrome, 1280px·390px × 라이트·다크, 11개 화면. 가로 넘침·콘솔 오류 없음. 평가 중 → 정답 전환 시 채점 획 표시 확인
+- 조작 요소 RED: 버튼 38개 미분류, 이름 없는 드롭다운 2개, 평가 검토 목록의 선택 표시 누락 확인 후 수정
+- 화면: Chrome 159, 1280px·390px × 라이트·다크, 관리자 전체를 포함한 14개 화면. 가로 넘침·콘솔 오류 없음. 드롭다운 마우스·키보드 선택 확인. 평가 중 → 정답 전환 시 채점 획 표시 확인
 
 ## 미검증 경계
 
 - 화면 확인은 샘플 API 응답 사용. 실제 백엔드 연결·Safari·Firefox·실제 휴대폰 미확인
-- 관리자 화면: 개요·문제 등록만 렌더링 확인. 나머지는 자동 테스트만 통과
+- 드롭다운 시스템 목록 대체 모양: Chrome에서 닫힌 모양만 재현. iOS 누름 표시는 실제 기기 미확인
 - 큰 글자 설정·화면 낭독기 수동 점검 미실시
 
 ![평가 결과](assets/result.png)
 ![답변 작성](assets/write-mobile.png)
+![관리자 조작 요소](assets/admin-controls.png)
 ![학습 홈](assets/home.png)
 ![소개](assets/landing.png)

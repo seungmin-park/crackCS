@@ -92,19 +92,19 @@ onBeforeUnmount(() => {
     <div v-else-if="followUp.result.value?.status === 'FAILED'" class="follow-up-status" role="status">
       <strong>후속 질문을 만들지 못했어요</strong>
       <p>{{ failureDescription(followUp.result.value.reason) }}</p>
-      <RouterLink to="/questions">다른 기본 문제 풀기 →</RouterLink>
+      <RouterLink to="/questions">다른 기본 문제 풀기</RouterLink>
     </div>
 
     <div v-else-if="followUp.result.value?.status === 'UNAVAILABLE' && followUp.result.value.reason === 'FOLLOW_UP_LIMIT'" class="follow-up-status" role="status">
       <strong>후속 학습을 마쳤어요</strong>
       <p>이번 답변 평가가 끝나면 다음 기본 문제로 학습을 이어가세요.</p>
-      <RouterLink to="/questions">다음 기본 문제 찾기 →</RouterLink>
+      <RouterLink to="/questions">다음 기본 문제 찾기</RouterLink>
     </div>
 
     <div v-else-if="followUp.result.value?.status === 'UNAVAILABLE'" class="follow-up-status" role="status">
       <strong>이번 답변에는 후속 질문이 없어요</strong>
       <p>{{ failureDescription(followUp.result.value.reason) }}</p>
-      <RouterLink to="/questions">다른 기본 문제 풀기 →</RouterLink>
+      <RouterLink to="/questions">다른 기본 문제 풀기</RouterLink>
     </div>
 
     <div v-else-if="question" class="follow-up-ready">
@@ -127,12 +127,12 @@ onBeforeUnmount(() => {
         />
         <div class="answer-form-meta">
           <span>{{ submission.content.value.length.toLocaleString() }} / 10,000자</span>
-          <button type="submit" :disabled="!submission.canSubmit.value">{{ submission.submitting.value ? "제출 중…" : "후속 답변 제출" }}</button>
+          <button class="primary-button" type="submit" :disabled="!submission.canSubmit.value">{{ submission.submitting.value ? "제출 중…" : "후속 답변 제출" }}</button>
         </div>
         <p v-if="submission.error.value" class="form-error" role="alert">{{ submission.error.value }}</p>
         <div v-if="submission.pendingPayload.value" class="pending-submission">
           <p>결과가 확인되지 않은 제출이 있습니다. 당시 답변을 그대로 다시 확인할 수 있습니다.</p>
-          <button type="button" :disabled="submission.submitting.value" @click="handleSubmit(true)">같은 답변으로 다시 확인</button>
+          <button class="primary-button" type="button" :disabled="submission.submitting.value" @click="handleSubmit(true)">같은 답변으로 다시 확인</button>
         </div>
       </form>
     </div>

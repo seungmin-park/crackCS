@@ -1,3 +1,5 @@
+@use "interaction" as *;
+
 .admin-workspace {
   display: grid;
   grid-template-columns: 185px minmax(0, 1fr);
@@ -15,28 +17,23 @@
   flex-direction: column;
   padding: 20px 0;
 }
-.admin-home-link {
-  padding-bottom: 24px;
-  font-size: 0.875rem;
+.admin-sidebar .admin-home-link {
+  @include navigation-item;
+  margin-bottom: 0.5rem;
   font-weight: 600;
 }
 .admin-sidebar nav {
   display: grid;
-  gap: 8px;
+  gap: 0.25rem;
 }
 .admin-sidebar nav a {
-  padding: 12px;
-  border-radius: var(--radius-control);
-  color: var(--muted);
-  font-size: 0.875rem;
+  @include navigation-item;
 }
 .admin-sidebar nav a.router-link-active {
-  background: var(--surface);
-  color: var(--accent);
-  font-weight: 600;
+  @include selected;
 }
 .admin-sidebar small {
-  padding-top: 30px;
+  padding: 1.5rem 0.75rem 0;
   color: var(--muted);
   font-size: 0.8125rem;
 }
@@ -81,8 +78,8 @@
   border-radius: var(--radius-group);
   background: var(--surface);
 }
-.admin-flow a:hover {
-  background: var(--subtle);
+.admin-flow a {
+  @include pressable(var(--surface));
 }
 .admin-flow span {
   color: var(--accent);
@@ -123,132 +120,106 @@
 }
 .admin-form > label {
   display: grid;
-  gap: 7px;
-  font-size: 0.875rem;
+  gap: 0.5rem;
+  font-size: 0.9375rem;
   line-height: 1.45;
   font-weight: 600;
 }
-.admin-form input,
-.admin-form textarea,
-.admin-form select,
-.admin-toolbar select,
-.admin-list select,
-.criteria-row input,
-.criteria-row select,
-.criteria-add select {
-  width: 100%;
-  min-width: 0;
-  padding: 10px 12px;
-  color: var(--ink);
-  background: var(--input);
-  border: 1px solid var(--control-border);
-  border-radius: 0.625rem;
-  font-size: 0.875rem;
-  font-weight: 400;
-}
-.admin-form textarea {
-  resize: vertical;
-  line-height: 1.8;
+.admin-form > .primary-button {
+  justify-self: start;
 }
 .admin-form label small {
-  min-height: 0.8rem;
   color: var(--danger);
   font-size: 0.8125rem;
+}
+// 오류가 없을 때 빈 줄이 칸 사이 간격을 벌리지 않게 한다.
+.admin-form label small:empty {
+  display: none;
 }
 .admin-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
-.admin-actions button,
-.admin-toolbar button,
-.admin-list button,
-.section-heading button,
-.criteria-row button,
-.admin-form > button {
-  min-height: 2.25rem;
-  padding: 6px 13px;
-  color: var(--ink);
-  background: var(--subtle);
-  border: 1px solid var(--control-border);
-  border-radius: 0.625rem;
-  font-size: 0.8125rem;
-  font-weight: 600;
-}
-button.admin-primary {
-  padding: 11px 16px;
-  color: var(--on-primary);
-  background: var(--primary);
-  border: 1px solid var(--primary);
-  border-radius: 0.625rem;
-}
+// 학습자 화면과 같은 묶음 목록: 테두리 상자 대신 한 면 위의 행과 구분선.
 .admin-list {
-  display: grid;
-  gap: 9px;
-  margin: 22px 0 0;
+  margin: 0;
   padding: 0;
+  overflow: hidden;
+  border-radius: var(--radius-group);
+  background: var(--surface);
   list-style: none;
 }
 .admin-list li {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 14px;
-  padding: 16px;
-  color: var(--ink);
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 0.625rem;
+  gap: 1rem;
+  padding: 0.875rem 1.25rem;
+}
+.admin-list li + li {
+  border-top: 1px solid var(--line);
+}
+.admin-panel .admin-list {
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+}
+.admin-panel .admin-list li {
+  padding-inline: 0;
 }
 .admin-list li > div:first-child {
   display: grid;
-  gap: 5px;
+  gap: 0.25rem;
   min-width: 0;
 }
 .admin-list li > div:last-child {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 0.5rem;
 }
 .admin-list strong {
   overflow-wrap: anywhere;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   font-weight: 600;
 }
 .admin-list small {
   color: var(--muted);
   font-size: 0.8125rem;
+  font-weight: 400;
   overflow-wrap: anywhere;
 }
 .admin-list li > select {
-  width: auto;
-  max-width: 150px;
+  width: 10rem;
+  flex-shrink: 0;
 }
-.admin-list li.inactive {
-  border-style: dashed;
-  background: var(--subtle);
+.admin-list li.inactive strong {
+  color: var(--muted);
 }
 .admin-list.selectable {
-  align-content: start;
-  max-height: 760px;
-  margin: 0;
-  padding: 4px;
+  align-self: start;
+  max-height: 47.5rem;
   overflow: auto;
 }
 .admin-list.selectable li {
   padding: 0;
 }
-.admin-list.selectable li > button {
+.row-button {
+  @include pressable;
   display: grid;
+  gap: 0.25rem;
   width: 100%;
-  padding: 16px;
-  text-align: left;
+  min-height: var(--control-height);
+  padding: 0.875rem 1.25rem;
   border: 0;
-  background: transparent;
+  text-align: left;
 }
-.admin-list.selectable li.selected {
-  border: 2px solid var(--accent);
-  background: var(--subtle);
+.row-button[aria-pressed="true"] {
+  @include selected;
+}
+.row-button:focus-visible {
+  outline-offset: -3px;
+  border-radius: var(--radius-group);
 }
 .admin-editor-layout {
   display: grid;
@@ -272,27 +243,7 @@ button.admin-primary {
   color: var(--muted);
 }
 .admin-toolbar select {
-  width: auto;
-}
-.admin-pagination {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 18px;
-  color: var(--muted);
-  font-size: 0.8125rem;
-}
-.admin-pagination button {
-  padding: 8px 12px;
-  color: var(--ink);
-  background: var(--subtle);
-  border: 1px solid var(--control-border);
-  border-radius: 0.625rem;
-}
-.admin-pagination button:disabled {
-  cursor: not-allowed;
-  opacity: 0.45;
+  width: 10rem;
 }
 .admin-feedback {
   margin: 0 0 16px;
@@ -329,25 +280,28 @@ button.admin-primary {
 }
 .criteria-row {
   display: grid;
-  grid-template-columns: minmax(110px, 1fr) 80px 58px auto;
+  grid-template-columns: minmax(8rem, 1fr) 6rem auto auto;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 12px;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
 }
 .criteria-row label {
-  font-size: 0.8125rem;
-}
-.criteria-row label input {
-  width: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: var(--control-height);
+  padding-inline: 0.5rem;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+  cursor: pointer;
 }
 .criteria-add {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 0.5rem;
 }
 .criteria-add select {
-  width: auto;
-  max-width: 200px;
+  width: 12rem;
 }
 
 @media (max-width: 1100px) {
@@ -379,7 +333,7 @@ button.admin-primary {
   .admin-sidebar nav {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px;
+    gap: 0.25rem;
   }
   .admin-sidebar small {
     display: none;
@@ -391,16 +345,14 @@ button.admin-primary {
   .admin-panel {
     padding: 24px 16px;
   }
-  .admin-list li {
+  .admin-list:not(.selectable) li {
     flex-wrap: wrap;
   }
   .criteria-row {
     grid-template-columns: minmax(0, 1fr) 80px;
   }
-  .admin-form input,
-  .admin-form textarea,
-  .admin-form select {
-    font-size: 1rem;
-    line-height: 1.5;
+  .admin-list li,
+  .admin-list .row-button {
+    padding-inline: 1rem;
   }
 }

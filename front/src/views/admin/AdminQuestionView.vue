@@ -203,13 +203,12 @@ onBeforeUnmount(() => {
           <option>DRAFT</option>
           <option>PUBLISHED</option>
           <option>RETIRED</option>
-        </select></label><button @click="clearSelection">새 문제</button></div>
+        </select></label><button class="secondary-button" @click="clearSelection">새 문제</button></div>
     <p v-if="loading" role="status" aria-busy="true" class="admin-loading">문제를 불러오는 중…</p>
     <div v-else-if="!loadError" class="admin-editor-layout">
       <p v-if="!questions.length" role="status">조건에 맞는 문제가 없습니다.</p>
       <ul v-else class="admin-list selectable">
-        <li v-for="question in questions" :key="question.id"
-          :class="{ selected: selectedQuestion?.id === question.id }"><button type="button"
+        <li v-for="question in questions" :key="question.id"><button class="row-button" type="button"
             :data-question-id="question.id" :aria-pressed="selectedQuestion?.id === question.id"
             @click="selectQuestionForEditing(question)"><strong>{{ question.content }}</strong><small>v{{ question.questionVersion }}
               · {{ question.status }} · {{ question.difficulty }}</small></button></li>
@@ -230,9 +229,9 @@ onBeforeUnmount(() => {
           <label>문제 본문<textarea v-model="form.content" rows="5" required /></label>
           <label>모범 답안<textarea v-model="form.referenceAnswer" rows="7" required /></label>
           <div class="admin-actions">
-            <button v-if="!selectedQuestion || selectedQuestion.status === 'DRAFT'" class="admin-primary"
+            <button v-if="!selectedQuestion || selectedQuestion.status === 'DRAFT'" class="primary-button"
               :disabled="feedback.submitting.value">{{ selectedQuestion ? "초안 수정" : "초안 등록" }}</button>
-            <button v-if="selectedQuestion?.status === 'PUBLISHED'" type="button"
+            <button class="secondary-button" v-if="selectedQuestion?.status === 'PUBLISHED'" type="button"
               :disabled="feedback.submitting.value" @click="newVersion">현재 입력으로 새 버전</button>
           </div>
         </form>
@@ -244,12 +243,12 @@ onBeforeUnmount(() => {
                 <option :value="undefined">선택</option>
                 <option v-for="concept in availableConcepts" :key="concept.id" :value="concept.id">
                   {{ concept.name }}</option>
-              </select><button :disabled="newCriterionConceptId === undefined"
+              </select><button class="secondary-button" :disabled="newCriterionConceptId === undefined"
                 @click="addCriterion">Concept 추가</button></div>
           </div>
           <div v-for="(row, index) in criteria" :key="`${row.conceptId}-${index}`"
             class="criteria-row">
-            <select v-model.number="row.conceptId" :disabled="selectedQuestion.status !== 'DRAFT'">
+            <select v-model.number="row.conceptId" aria-label="평가 Concept" :disabled="selectedQuestion.status !== 'DRAFT'">
               <option v-for="concept in topicConcepts" :key="concept.id" :value="concept.id">
                 {{ concept.name }}</option>
             </select>
@@ -257,15 +256,15 @@ onBeforeUnmount(() => {
               min="0.01" max="1" step="0.01" aria-label="가중치" />
             <label><input v-model="row.required" :disabled="selectedQuestion.status !== 'DRAFT'"
                 type="checkbox" /> 필수</label>
-            <button v-if="selectedQuestion.status === 'DRAFT'" :disabled="feedback.submitting.value"
+            <button class="secondary-button" v-if="selectedQuestion.status === 'DRAFT'" :disabled="feedback.submitting.value"
               @click="criteria.splice(index, 1)">삭제</button>
           </div>
-          <div class="admin-actions"><button v-if="selectedQuestion.status === 'DRAFT'"
-              :disabled="feedback.submitting.value" @click="saveCriteria">평가 기준 저장</button><button
+          <div class="admin-actions"><button class="secondary-button" v-if="selectedQuestion.status === 'DRAFT'"
+              :disabled="feedback.submitting.value" @click="saveCriteria">평가 기준 저장</button><button class="secondary-button"
               v-if="selectedQuestion.status === 'DRAFT'" :disabled="feedback.submitting.value"
               @click="reviewSelectedQuestion">검수</button><button v-if="selectedQuestion.status === 'DRAFT'"
-              class="admin-primary" :disabled="feedback.submitting.value"
-              @click="publishSelectedQuestion">공개</button><button
+              class="primary-button" :disabled="feedback.submitting.value"
+              @click="publishSelectedQuestion">공개</button><button class="secondary-button"
               v-if="selectedQuestion.status === 'PUBLISHED'" :disabled="feedback.submitting.value"
               @click="retireSelectedQuestion">폐기</button></div>
         </section>

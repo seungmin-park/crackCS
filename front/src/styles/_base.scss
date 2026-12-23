@@ -4,6 +4,8 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  // 누름 표시는 각 요소가 직접 그린다.
+  -webkit-tap-highlight-color: transparent;
 }
 body {
   min-width: 320px;

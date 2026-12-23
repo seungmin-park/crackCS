@@ -91,9 +91,9 @@ onBeforeUnmount(() => {
       class="pagination"
       aria-label="답변 이력 페이지"
     >
-      <button type="button" aria-label="이전 페이지" :disabled="page === 0" @click="goToPage(page - 1)">← 이전</button>
+      <button class="secondary-button" type="button" aria-label="이전 페이지" :disabled="page === 0" @click="goToPage(page - 1)">이전</button>
       <span>{{ page + 1 }} / {{ Math.max(1, totalPages) }}</span>
-      <button type="button" aria-label="다음 페이지" :disabled="page + 1 >= totalPages" @click="goToPage(page + 1)">다음 →</button>
+      <button class="secondary-button" type="button" aria-label="다음 페이지" :disabled="page + 1 >= totalPages" @click="goToPage(page + 1)">다음</button>
     </nav>
   </main>
 </template>
