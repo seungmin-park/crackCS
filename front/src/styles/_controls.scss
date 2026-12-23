@@ -1,0 +1,183 @@
+.primary-button,
+.auth-submit,
+.answer-form-meta button,
+.pending-submission button,
+.pagination button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.25rem;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: 1rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.pagination button {
+  background: var(--subtle);
+  color: var(--accent);
+}
+// 눌린 순간 바로 반응하고, 떼면 부드럽게 돌아온다.
+:is(.primary-button, .auth-submit, .answer-form-meta button, .pending-submission button, .pagination button, .header-join, .library-filters button) {
+  transition:
+    transform 200ms var(--ease),
+    opacity 200ms var(--ease);
+}
+:is(.primary-button, .auth-submit, .answer-form-meta button, .pending-submission button, .pagination button, .header-join, .library-filters button):active:not(:disabled),
+.recommendation-link:active .primary-button {
+  transform: scale(0.97);
+  opacity: 0.85;
+  transition-duration: 60ms;
+}
+.text-link,
+.back-link,
+.detail-bottom a,
+.follow-up-status a {
+  color: var(--accent);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+// 글자 크기는 그대로 두고 누를 수 있는 높이만 44px로 넓힌다.
+:is(.text-link, .detail-bottom a, .follow-up-status a, .auth-switch a, .app-footer a) {
+  display: inline-block;
+  margin-block: -0.75rem;
+  padding-block: 0.75rem;
+}
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin: -0.75rem 0 0.75rem;
+}
+@media (hover: hover) {
+  :is(.text-link, .back-link, .detail-bottom a, .follow-up-status a, .auth-switch a):hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+}
+.knowledge-status,
+.difficulty-pill,
+.evaluation-badge {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.knowledge-status {
+  padding: 0.125rem 0.5rem;
+  border-radius: 99rem;
+  background: var(--subtle);
+}
+.knowledge-status[data-status="LEARNING"] {
+  background: var(--warning-bg);
+  color: var(--warning);
+}
+.knowledge-status[data-status="STABLE"] {
+  background: var(--success-bg);
+  color: var(--success);
+}
+.evaluation-badge[data-status="FAILED"] {
+  color: var(--danger);
+}
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+.state-panel {
+  display: grid;
+  min-height: 16rem;
+  place-content: center;
+  justify-items: center;
+  padding: 2.5rem 1.5rem;
+  border-radius: var(--radius-group);
+  background: var(--surface);
+  text-align: center;
+}
+.state-symbol {
+  display: none;
+}
+.state-panel h2 {
+  margin-bottom: 0.5rem;
+  font-size: 1.25rem;
+}
+.state-panel p {
+  max-width: 30rem;
+  color: var(--muted);
+}
+.state-panel .primary-button {
+  margin-top: 1.5rem;
+}
+.skeleton-line {
+  min-height: 1.5rem;
+  margin: 1.5rem 0;
+  border-radius: 0.5rem;
+  background: var(--subtle);
+  animation: breathe 1s ease-in-out infinite alternate;
+}
+.skeleton-line.short {
+  width: 60%;
+}
+@keyframes breathe {
+  to {
+    opacity: 0.45;
+  }
+}
+.form-field {
+  display: grid;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+.form-field > span {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.form-field input {
+  width: 100%;
+  min-width: 0;
+  min-height: 3rem;
+  padding: 0.625rem 1rem;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-control);
+  background: var(--input);
+  color: var(--ink);
+  font-size: 1rem;
+}
+.form-field input[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+.field-help {
+  color: var(--muted);
+}
+.field-error,
+.form-error {
+  color: var(--danger);
+  font-size: 0.8125rem;
+}
+.form-alert,
+.form-success {
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-control);
+  font-size: 0.9375rem;
+}
+.form-alert {
+  color: var(--danger);
+  background: var(--danger-bg);
+}
+.form-success {
+  color: var(--success);
+  background: var(--success-bg);
+}

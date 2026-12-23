@@ -45,20 +45,13 @@ async function submitLogin() {
 <template>
   <main class="auth-shell auth-shell-login">
     <section class="auth-story" aria-labelledby="login-title">
-      <p class="eyebrow">다시 시작하는 공부</p>
       <h1 id="login-title">읽었던 개념을,<br />내 언어로.</h1>
       <p>CS와 백엔드 질문을 살펴보며, 어디까지 설명할 수 있는지 확인해 보세요.</p>
-      <blockquote class="auth-quote">
-        <span aria-hidden="true">“</span>
-        프로세스와 스레드는 어떻게 다를까요?
-        익숙한 질문 하나부터 생각을 정리해 보세요.
-      </blockquote>
     </section>
 
     <section class="auth-card" aria-label="로그인 양식">
       <div class="auth-card-heading">
-        <span class="auth-index">로그인</span>
-        <h2>문제집 펼치기</h2>
+        <h2>로그인</h2>
         <p>가입한 이메일과 비밀번호로 로그인하세요.</p>
       </div>
 

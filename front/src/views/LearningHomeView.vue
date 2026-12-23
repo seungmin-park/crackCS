@@ -11,6 +11,7 @@ import {
   type LearningProgress,
   type RecentEvaluation,
 } from "@/api/learning";
+import GradeMark from "@/components/GradeMark.vue";
 import KnowledgeTopics from "@/components/KnowledgeTopics.vue";
 import { presentEvaluation } from "@/presentation/evaluationPresentation";
 
@@ -49,7 +50,6 @@ void loadLearningProgress();
 <template>
   <main class="learning-shell">
     <header class="page-intro">
-      <p class="eyebrow">한 질문씩, 내 언어로</p>
       <h1>오늘도, 한 개념 더 분명하게.</h1>
       <p>아직 살펴보지 않은 개념부터, 다시 설명하고 싶은 개념까지.</p>
     </header>
@@ -63,6 +63,31 @@ void loadLearningProgress();
       @retry="loadLearningProgress"
     />
     <template v-else-if="progress">
+      <p v-if="progress.totalAnswers === 0" class="learning-welcome">
+        첫 답변을 남겨 나의 지식 지도를 채워 보세요.
+      </p>
+      <section
+        class="learning-recommendation"
+        aria-labelledby="recommendation-heading"
+      >
+        <h2 id="recommendation-heading">다음 추천 문제</h2>
+        <RouterLink
+          v-if="progress.recommendation.questionId !== null"
+          class="recommendation-link"
+          :to="`/questions/${progress.recommendation.questionId}`"
+          ><strong>{{ progress.recommendation.title }}</strong
+          ><span class="primary-button">답변 쓰기</span></RouterLink
+        >
+        <RouterLink v-else class="text-link" to="/questions"
+          >문제집 둘러보기</RouterLink
+        >
+        <p class="recommendation-reason">
+          {{ progress.recommendation.reasonText }}
+          <template v-if="progress.recommendation.conceptName">
+            먼저 살펴볼 개념: {{ progress.recommendation.conceptName }}
+          </template>
+        </p>
+      </section>
       <section class="learning-summary" aria-label="풀이 현황">
         <article>
           <p>
@@ -83,43 +108,10 @@ void loadLearningProgress();
           <small>반복 평가로 확인한 이해</small>
         </article>
       </section>
-      <p v-if="progress.totalAnswers === 0" class="learning-welcome">
-        첫 답변을 남겨 나의 지식 지도를 채워 보세요.
-      </p>
-      <section
-        class="learning-recommendation"
-        aria-labelledby="recommendation-heading"
-      >
-        <p class="eyebrow">다음 한 걸음</p>
-        <h2 id="recommendation-heading">다음 추천 문제</h2>
-        <p>{{ progress.recommendation.reasonText }}</p>
-        <p v-if="progress.recommendation.conceptName">
-          먼저 살펴볼 개념: {{ progress.recommendation.conceptName }}
-        </p>
-        <RouterLink
-          v-if="progress.recommendation.questionId !== null"
-          class="recommendation-link"
-          :to="`/questions/${progress.recommendation.questionId}`"
-          >{{ progress.recommendation.title }}
-          <span aria-hidden="true">↗</span></RouterLink
-        >
-        <RouterLink v-else class="text-link" to="/questions"
-          >문제집 둘러보기</RouterLink
-        >
-      </section>
-      <section class="learning-section" aria-labelledby="topics-heading">
-        <div class="section-heading">
-          <h2 id="topics-heading">주제별 학습 상태</h2>
-          <RouterLink class="text-link" to="/knowledge-map"
-            >지식 지도 보기 →</RouterLink
-          >
-        </div>
-        <KnowledgeTopics :topics="progress.topics" />
-      </section>
       <section class="learning-section" aria-labelledby="recent-heading">
         <div class="section-heading">
           <h2 id="recent-heading">최근 평가</h2>
-          <RouterLink class="text-link" to="/answers">답변 이력 →</RouterLink>
+          <RouterLink class="text-link" to="/answers">답변 이력 보기</RouterLink>
         </div>
         <p v-if="!progress.recentEvaluations.length">
           아직 평가할 답변이 없어요.
@@ -130,7 +122,9 @@ void loadLearningProgress();
             :key="evaluation.answerId"
           >
             <RouterLink :to="`/answers/${evaluation.answerId}`"
-              ><span>{{ evaluation.questionTitle }}</span
+              ><span class="mark-slot"
+                ><GradeMark :status="evaluation.status" :verdict="evaluation.verdict" /></span
+              ><span class="row-title">{{ evaluation.questionTitle }}</span
               ><span
                 >{{ resultLabel(evaluation)
                 }}<template v-if="evaluation.score !== null">
@@ -140,6 +134,15 @@ void loadLearningProgress();
             >
           </li>
         </ul>
+      </section>
+      <section class="learning-section" aria-labelledby="topics-heading">
+        <div class="section-heading">
+          <h2 id="topics-heading">주제별 학습 상태</h2>
+          <RouterLink class="text-link" to="/knowledge-map"
+            >지식 지도 보기</RouterLink
+          >
+        </div>
+        <KnowledgeTopics :topics="progress.topics" />
       </section>
     </template>
   </main>

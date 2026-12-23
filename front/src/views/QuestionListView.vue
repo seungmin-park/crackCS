@@ -22,11 +22,11 @@ const loading = ref(true);
 const failed = ref<RequestErrorPresentation>();
 let requestId = 0;
 let disposed = false;
-const filters: { value: QuestionDifficulty | undefined; title: string; description: string }[] = [
-  { value: undefined, title: "전체 문제", description: "모든 난이도 둘러보기" },
-  { value: "BASIC", title: "기본", description: "개념부터 차근차근" },
-  { value: "INTERMEDIATE", title: "중급", description: "차이와 원리 설명하기" },
-  { value: "ADVANCED", title: "심화", description: "상황에 적용해 보기" },
+const filters: { value: QuestionDifficulty | undefined; title: string }[] = [
+  { value: undefined, title: "전체" },
+  { value: "BASIC", title: "기본" },
+  { value: "INTERMEDIATE", title: "중급" },
+  { value: "ADVANCED", title: "심화" },
 ];
 
 async function loadQuestions() {
@@ -66,21 +66,18 @@ onBeforeUnmount(() => {
 <template>
   <main class="library-layout">
     <aside class="library-sidebar" aria-label="문제 난이도">
-      <p class="sidebar-heading">문제집</p>
       <div class="library-filters">
         <button v-for="filter in filters" :key="filter.value ?? 'all'" type="button"
           :data-filter="filter.value ?? 'all'" :aria-pressed="difficulty === filter.value"
           @click="changeDifficultyFilter(filter.value)">
-          <span>{{ filter.title }}</span><small>{{ filter.description }}</small>
+          {{ filter.title }}
         </button>
       </div>
-      <div class="sidebar-note"><span class="eyebrow">작은 학습 습관</span><p>읽고 넘어가기 전에,<br />내 말로 설명해 보세요.</p></div>
     </aside>
 
     <section class="library-content">
       <header class="page-intro">
-        <p class="eyebrow">컴퓨터 과학 · 백엔드</p>
-        <h1>어떤 개념부터<br class="mobile-break" /> 풀어볼까요?</h1>
+        <h1>어떤 개념부터 풀어볼까요?</h1>
         <p>질문을 고르고, 아는 만큼 설명해 보세요.</p>
       </header>
       <div class="section-heading library-toolbar">
@@ -95,7 +92,6 @@ onBeforeUnmount(() => {
         :title="difficulty ? '이 난이도에는 아직 문제가 없어요' : '아직 공개된 문제가 없어요'"
         :description="difficulty ? '다른 난이도를 선택해 문제를 둘러보세요.' : '새로운 문제가 준비되면 이곳에 표시됩니다.'" />
       <template v-else>
-        <div class="question-table-heading" aria-hidden="true"><span>번호</span><span>질문</span><span>주제</span><span>난이도</span><span /></div>
         <ol class="question-list">
           <li v-for="(question, index) in questionPage.content" :key="question.id">
             <RouterLink class="question-row" :to="{ path: `/questions/${question.id}`, query: route.query }">
@@ -103,7 +99,7 @@ onBeforeUnmount(() => {
               <h3>{{ question.content }}</h3>
               <span class="question-topic">{{ question.topic.name }}</span>
               <span class="difficulty-pill" :data-difficulty="question.difficulty">{{ difficultyLabel(question.difficulty) }}</span>
-              <span class="question-arrow" aria-hidden="true">↗</span>
+              <span class="question-arrow" aria-hidden="true" />
             </RouterLink>
           </li>
         </ol>
@@ -113,7 +109,7 @@ onBeforeUnmount(() => {
         <span aria-live="polite">{{ page + 1 }} / {{ questionPage.totalPages }}</span>
         <button type="button" aria-label="다음 페이지" :disabled="loading || page + 1 >= questionPage.totalPages" @click="goToPage(page + 1)">다음 →</button>
       </nav>
-      <div class="library-footnote"><span aria-hidden="true">↳</span><p>정의를 떠올리고, 차이를 짚고, 예시를 연결해 보세요.<br /><span>짧아도 괜찮습니다. 설명할 수 있는 만큼부터 시작하세요.</span></p></div>
+      <div class="library-footnote"><p>정의를 떠올리고, 차이를 짚고, 예시를 연결해 보세요.<br /><span>짧아도 괜찮습니다. 설명할 수 있는 만큼부터 시작하세요.</span></p></div>
     </section>
   </main>
 </template>

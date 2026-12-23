@@ -113,7 +113,8 @@ ADR 작성 기준: 독자가 판단할 결정 하나, 대안과 선택 이유, �
 | 이전 로컬 모델 실측 | 보존된 비교 자료, 현재 실행 경로 아님 | [Ollama 후보 검증](changes/2026-09-26-local-ollama/verification.md), [당시 후보 표본](changes/2026-09-27-release-readiness/verification.md) | 모델 대안 검토·동일 사례 비교 |
 | Phase 6 개인화·구조 정리 | 완료 증거 | [Phase 6 검증](changes/2026-09-13-phase-6/verification.md) | 상태·추천·구조·검증 변경 |
 | 회원가입 확인·제출 문구 | 구현·로컬 검증 완료 | [가입 검증](changes/2026-10-13-signup/verification.md) | 가입 입력·제출·오류 처리 변경 |
-| 목업 디자인과 실제 학습 화면의 연결 | 구현·로컬 검증 완료, 원격 전달 결과는 연결 기록 | [UI 교체 검증](changes/2026-10-30-mockup-ui/verification.md) | 공통 디자인·소개 경로·모바일 메뉴·폰트 변경 |
+| 답안지·빨간펜 디자인의 기준과 검증 | 구현·로컬 검증 완료, 전달 결과는 PR 기록 | [디자인 개편](changes/2026-12-23-answer-sheet-ui/verification.md) | 공통 디자인·채점 표시·이동 구조 변경 |
+| 목업 디자인과 실제 학습 화면의 연결 | 완료 증거. 색·배치는 답안지 디자인이 대체 | [UI 교체 검증](changes/2026-10-30-mockup-ui/verification.md) | 공통 디자인·소개 경로·모바일 메뉴·폰트 변경 |
 | 2026-11-04 보안 감사 후속 수정 | 5건 main·운영 반영 완료(#24~#28) | [수정 검증](changes/2026-11-04-security-audit-fixes/verification.md) | 수정 범위·테스트·PR 결과 변경 |
 | 초안 문제·문서 삭제 API | 구현·테스트 완료 | [삭제 API 검증](changes/2026-11-15-draft-content-delete/verification.md) | 삭제 조건·상태 코드 변경 |
 | API 시각의 UTC 표기 | 구현·테스트 완료 | [시각 표기 검증](changes/2026-11-15-api-timestamp-utc/verification.md) | 응답 시각 형식·화면 시각 표시 변경 |

@@ -76,7 +76,6 @@ onBeforeUnmount(() => { disposed = true; generation++; });
             <span>{{ question.topic.name }}</span>
             <span class="difficulty-pill" :data-difficulty="question.difficulty">{{ difficultyLabel(question.difficulty) }}</span>
           </div>
-          <p class="eyebrow">질문 {{ question.id }}</p>
           <h1>{{ question.content }}</h1>
         </div>
         <aside class="thinking-guide" aria-label="생각을 정리하는 순서">
@@ -95,7 +94,7 @@ onBeforeUnmount(() => { disposed = true; generation++; });
           <button type="button" :disabled="submission.submitting.value" @click="handleSubmit(true)">같은 답변으로 다시 확인</button>
         </div>
       </form>
-      <div class="detail-bottom"><span>설명이 막히는 부분이 다음에 공부할 지점입니다.</span><RouterLink :to="{ path: '/questions', query: route.query }">다른 문제 살펴보기 →</RouterLink></div>
+      <div class="detail-bottom"><span>설명이 막히는 부분이 다음에 공부할 지점입니다.</span><RouterLink :to="{ path: '/questions', query: route.query }">다른 문제 살펴보기</RouterLink></div>
     </article>
   </main>
 </template>

@@ -1,0 +1,34 @@
+// 시스템 접근성 설정을 마지막에 적용한다.
+@media (prefers-reduced-transparency: reduce) {
+  .app-header::before,
+  .tab-links::before {
+    background: var(--surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@media (prefers-contrast: more) {
+  :root {
+    --muted: #36363b;
+    --line: #83838b;
+    --rule: #a9b3d6;
+    --glass: var(--surface);
+  }
+  [data-theme="dark"] {
+    --muted: #d8d8de;
+    --line: #8a8a92;
+    --rule: #596089;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-property: opacity !important;
+    transition-duration: 150ms !important;
+  }
+}

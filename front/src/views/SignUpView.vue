@@ -47,21 +47,19 @@ async function submitSignUp() {
 <template>
   <main class="auth-shell">
     <section class="auth-story" aria-labelledby="sign-up-title">
-      <p class="eyebrow">나의 첫 질문</p>
       <h1 id="sign-up-title">하나씩 읽고,<br />차근차근 설명하기.</h1>
       <p>
         CS와 Java·Spring 질문을 한곳에서 살펴보세요. 기본 개념부터 상황에 적용하는 질문까지 준비되어 있습니다.
       </p>
       <ol class="auth-steps" aria-label="학습 흐름">
-        <li><span>01</span> 난이도에 맞는 질문 고르기</li>
-        <li><span>02</span> 개념과 원리를 자신의 언어로 설명하기</li>
-        <li><span>03</span> 설명이 막히는 부분 다시 공부하기</li>
+        <li>난이도에 맞는 질문 고르기</li>
+        <li>개념과 원리를 자신의 언어로 설명하기</li>
+        <li>설명이 막히는 부분 다시 공부하기</li>
       </ol>
     </section>
 
     <section class="auth-card" aria-label="회원가입 양식">
       <div class="auth-card-heading">
-        <span class="auth-index">회원가입</span>
         <h2>학습 계정 만들기</h2>
         <p>이메일, 비밀번호, 닉네임으로 시작하세요.</p>
       </div>

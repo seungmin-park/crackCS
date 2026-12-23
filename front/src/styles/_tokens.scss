@@ -1,0 +1,65 @@
+@font-face {
+  font-family: Pretendard;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/PretendardVariable.woff2") format("woff2");
+}
+// 색 하나에 뜻 하나: 파란 펜(--primary, --accent)은 누를 수 있는 것과 현재 위치,
+// 빨간 펜(--mark)은 채점 결과. 상태 색은 항상 글자와 함께 쓴다.
+:root {
+  color-scheme: light;
+  --ink: #111114;
+  --muted: #4b4b52;
+  --paper: #f2f2f7;
+  --surface: #ffffff;
+  --subtle: #ebebf0;
+  --input: #ffffff;
+  --line: #dcdce2;
+  --control-border: #83838b;
+  --accent: #2a3fc7;
+  --primary: #2a3fc7;
+  --on-primary: #ffffff;
+  --focus: #4a5ff0;
+  --mark: #d1202f;
+  --rule: #dfe5f6;
+  --success: #17632f;
+  --success-bg: #e6f4ea;
+  --warning: #774800;
+  --warning-bg: #fdf0d9;
+  --danger: #a8201a;
+  --danger-bg: #fcebea;
+  --segment: #ffffff;
+  --glass: rgb(255 255 255 / 0.72);
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 8px 24px rgb(0 0 0 / 0.08);
+  --radius-control: 0.75rem;
+  --radius-group: 1.25rem;
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --app-font-sans: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #f5f5f7;
+  --muted: #babac2;
+  --paper: #000000;
+  --surface: #1c1c1e;
+  --subtle: #2c2c2e;
+  --input: #1c1c1e;
+  --line: #38383b;
+  --control-border: #7d7d85;
+  --accent: #a3b1ff;
+  --primary: #4a5de8;
+  --on-primary: #ffffff;
+  --focus: #a3b1ff;
+  --mark: #ff6b6b;
+  --rule: #2d3145;
+  --success: #86dc9e;
+  --success-bg: #17301f;
+  --warning: #f5c677;
+  --warning-bg: #372812;
+  --danger: #ff9d96;
+  --danger-bg: #3b1a19;
+  --segment: #5a5a5f;
+  --glass: rgb(36 36 38 / 0.72);
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.5);
+}

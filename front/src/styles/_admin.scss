@@ -10,15 +10,14 @@
 }
 .admin-sidebar {
   position: sticky;
-  top: 24px;
+  top: 5.5rem;
   display: flex;
   flex-direction: column;
-  padding: 20px 20px 20px 0;
-  border-right: 1px solid var(--line);
+  padding: 20px 0;
 }
 .admin-home-link {
   padding-bottom: 24px;
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 600;
 }
 .admin-sidebar nav {
@@ -26,21 +25,20 @@
   gap: 8px;
 }
 .admin-sidebar nav a {
-  padding: 11px 12px;
-  border: 1px solid transparent;
+  padding: 12px;
+  border-radius: var(--radius-control);
   color: var(--muted);
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 .admin-sidebar nav a.router-link-active {
-  border-color: var(--accent);
-  background: var(--subtle);
+  background: var(--surface);
   color: var(--accent);
   font-weight: 600;
 }
 .admin-sidebar small {
   padding-top: 30px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 0.8125rem;
 }
 .admin-content {
   min-width: 0;
@@ -50,13 +48,11 @@
   justify-content: space-between;
   align-items: end;
   gap: 24px;
-  padding-bottom: 24px;
   margin-bottom: 28px;
-  border-bottom: 1px solid var(--line);
 }
 .admin-page-heading h1 {
   margin: 0;
-  font-size: 30px;
+  font-size: 2rem;
   font-weight: 600;
   letter-spacing: -0.04em;
 }
@@ -64,9 +60,8 @@
   max-width: 390px;
   margin: 0;
   color: var(--muted);
-  font-size: 14px;
-  line-height: 20px;
-  line-height: 1.8;
+  font-size: 0.875rem;
+  line-height: 1.6;
 }
 .admin-page-heading .eyebrow {
   margin-bottom: 8px;
@@ -83,28 +78,28 @@
   gap: 20px;
   min-height: 200px;
   padding: 24px;
-  border: 1px solid var(--line);
+  border-radius: var(--radius-group);
   background: var(--surface);
 }
 .admin-flow a:hover {
-  border-color: var(--accent);
+  background: var(--subtle);
 }
 .admin-flow span {
   color: var(--accent);
-  font-size: 14px;
-  line-height: 20px;
+  font-size: 0.875rem;
+  line-height: 1.45;
 }
 .admin-flow strong {
-  font-size: 18px;
-  line-height: 28px;
+  font-size: 1.125rem;
+  line-height: 1.5;
   font-weight: 600;
 }
 .admin-flow small,
 .admin-card p,
 .admin-card small {
   color: var(--muted);
-  font-size: 14px;
-  line-height: 20px;
+  font-size: 0.875rem;
+  line-height: 1.45;
 }
 .admin-two-column {
   display: grid;
@@ -115,12 +110,11 @@
   min-width: 0;
   padding: 24px;
   background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 4px;
+  border-radius: var(--radius-group);
 }
 .admin-panel h2 {
   margin: 0 0 24px;
-  font-size: 18px;
+  font-size: 1.125rem;
   font-weight: 600;
 }
 .admin-form {
@@ -130,8 +124,8 @@
 .admin-form > label {
   display: grid;
   gap: 7px;
-  font-size: 14px;
-  line-height: 20px;
+  font-size: 0.875rem;
+  line-height: 1.45;
   font-weight: 600;
 }
 .admin-form input,
@@ -148,8 +142,8 @@
   color: var(--ink);
   background: var(--input);
   border: 1px solid var(--control-border);
-  border-radius: 4px;
-  font-size: 14px;
+  border-radius: 0.625rem;
+  font-size: 0.875rem;
   font-weight: 400;
 }
 .admin-form textarea {
@@ -159,7 +153,7 @@
 .admin-form label small {
   min-height: 0.8rem;
   color: var(--danger);
-  font-size: 12px;
+  font-size: 0.8125rem;
 }
 .admin-actions {
   display: flex;
@@ -172,12 +166,13 @@
 .section-heading button,
 .criteria-row button,
 .admin-form > button {
-  padding: 9px 13px;
+  min-height: 2.25rem;
+  padding: 6px 13px;
   color: var(--ink);
   background: var(--subtle);
   border: 1px solid var(--control-border);
-  border-radius: 4px;
-  font-size: 12px;
+  border-radius: 0.625rem;
+  font-size: 0.8125rem;
   font-weight: 600;
 }
 button.admin-primary {
@@ -185,7 +180,7 @@ button.admin-primary {
   color: var(--on-primary);
   background: var(--primary);
   border: 1px solid var(--primary);
-  border-radius: 4px;
+  border-radius: 0.625rem;
 }
 .admin-list {
   display: grid;
@@ -203,7 +198,7 @@ button.admin-primary {
   color: var(--ink);
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 4px;
+  border-radius: 0.625rem;
 }
 .admin-list li > div:first-child {
   display: grid;
@@ -217,12 +212,12 @@ button.admin-primary {
 }
 .admin-list strong {
   overflow-wrap: anywhere;
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 600;
 }
 .admin-list small {
   color: var(--muted);
-  font-size: 12px;
+  font-size: 0.8125rem;
   overflow-wrap: anywhere;
 }
 .admin-list li > select {
@@ -272,8 +267,8 @@ button.admin-primary {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 14px;
-  line-height: 20px;
+  font-size: 0.875rem;
+  line-height: 1.45;
   color: var(--muted);
 }
 .admin-toolbar select {
@@ -286,14 +281,14 @@ button.admin-primary {
   gap: 12px;
   margin-top: 18px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 0.8125rem;
 }
 .admin-pagination button {
   padding: 8px 12px;
   color: var(--ink);
   background: var(--subtle);
   border: 1px solid var(--control-border);
-  border-radius: 4px;
+  border-radius: 0.625rem;
 }
 .admin-pagination button:disabled {
   cursor: not-allowed;
@@ -302,8 +297,8 @@ button.admin-primary {
 .admin-feedback {
   margin: 0 0 16px;
   padding: 14px 16px;
-  border: 1px solid currentColor;
-  font-size: 14px;
+  border-radius: var(--radius-control);
+  font-size: 0.875rem;
 }
 .admin-feedback.success {
   color: var(--success);
@@ -324,7 +319,7 @@ button.admin-primary {
   padding-top: 16px;
   border-top: 1px solid var(--line);
   color: var(--muted);
-  font-size: 12px;
+  font-size: 0.8125rem;
   line-height: 1.9;
 }
 .criteria-panel {
@@ -340,7 +335,7 @@ button.admin-primary {
   margin-bottom: 12px;
 }
 .criteria-row label {
-  font-size: 12px;
+  font-size: 0.8125rem;
 }
 .criteria-row label input {
   width: auto;
@@ -405,7 +400,7 @@ button.admin-primary {
   .admin-form input,
   .admin-form textarea,
   .admin-form select {
-    font-size: 16px;
-    line-height: 24px;
+    font-size: 1rem;
+    line-height: 1.5;
   }
 }

@@ -6,6 +6,7 @@ const member = ref<{ nickname: string; role: "USER" | "ADMIN" } | null>(null);
 const restoreAuthentication = vi.fn();
 const logout = vi.fn();
 const routerPush = vi.fn();
+const currentRoute = ref({ path: "/", fullPath: "/" });
 
 vi.mock("@/composables/useAuth", () => ({
   useAuth: () => ({
@@ -16,7 +17,7 @@ vi.mock("@/composables/useAuth", () => ({
 }));
 vi.mock("vue-router", async (importOriginal) => {
   const original = await importOriginal<typeof import("vue-router")>();
-  return { ...original, useRouter: () => ({ push: routerPush }) };
+  return { ...original, useRouter: () => ({ push: routerPush, currentRoute }) };
 });
 
 import App from "@/App.vue";
@@ -124,7 +125,6 @@ describe("애플리케이션 헤더", () => {
   });
 
   it("모바일 메뉴를 열고 Escape로 닫으면 열기 버튼으로 포커스를 돌린다", async () => {
-    member.value = { nickname: "학습자", role: "USER" };
     const wrapper = mount(App, { attachTo: document.body, global: { stubs: {
       RouterLink: { props: ["to"], template: '<a :href="to" @click.prevent><slot /></a>' }, RouterView: true,
     } } });
@@ -133,23 +133,48 @@ describe("애플리케이션 헤더", () => {
     await toggle.trigger("click");
 
     expect(toggle.attributes("aria-expanded")).toBe("true");
-    expect(wrapper.get("#primary-navigation").text()).toContain("문제집");
+    expect(wrapper.get("#primary-navigation").text()).toContain("서비스 소개");
     await wrapper.trigger("keydown", { key: "Escape" });
     expect(toggle.attributes("aria-expanded")).toBe("false");
     expect(document.activeElement).toBe(toggle.element);
   });
 
   it("메뉴에서 화면을 선택하면 모바일 메뉴를 닫는다", async () => {
-    member.value = { nickname: "학습자", role: "USER" };
     const wrapper = mount(App, { global: { stubs: {
       RouterLink: { props: ["to"], template: '<a :href="to" @click.prevent><slot /></a>' }, RouterView: true,
     } } });
     const toggle = wrapper.get('button[aria-controls="primary-navigation"]');
 
     await toggle.trigger("click");
-    await wrapper.get('nav a[href="/questions"]').trigger("click");
+    await wrapper.get('nav a[href="/login"]').trigger("click");
 
     expect(toggle.attributes("aria-expanded")).toBe("false");
+  });
+
+  it("학습자에게는 접는 메뉴 대신 항상 보이는 탭을 제공한다", () => {
+    member.value = { nickname: "학습자", role: "USER" };
+    const wrapper = mount(App, { global: { stubs: {
+      RouterLink: { props: ["to"], template: '<a :href="to"><slot /></a>' }, RouterView: true,
+    } } });
+
+    expect(wrapper.find('button[aria-controls="primary-navigation"]').exists()).toBe(false);
+    expect(wrapper.findAll(".tab-links a").map((link) => link.text())).toEqual([
+      "학습 홈", "문제집", "지식 지도", "답변 이력",
+    ]);
+  });
+
+  it.each([
+    ["/", "학습 홈"],
+    ["/questions/12", "문제집"],
+    ["/answers/7", "답변 이력"],
+  ])("%s 화면에서 %s 탭을 현재 위치로 알린다", (path, label) => {
+    member.value = { nickname: "학습자", role: "USER" };
+    currentRoute.value = { path, fullPath: path };
+    const wrapper = mount(App, { global: { stubs: {
+      RouterLink: { props: ["to"], template: '<a :href="to"><slot /></a>' }, RouterView: true,
+    } } });
+
+    expect(wrapper.findAll('[aria-current="page"]').map((link) => link.text())).toEqual([label]);
   });
 
   it("USER가 학습 홈과 문제집 및 지식 지도로 이동할 수 있다", () => {
@@ -164,6 +189,7 @@ describe("애플리케이션 헤더", () => {
   });
   beforeEach(() => {
     member.value = null;
+    currentRoute.value = { path: "/", fullPath: "/" };
     restoreAuthentication.mockReset();
     restoreAuthentication.mockResolvedValue(undefined);
     logout.mockReset();

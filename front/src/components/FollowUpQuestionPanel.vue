@@ -56,7 +56,6 @@ onBeforeUnmount(() => {
 
 <template>
   <section class="follow-up-panel" aria-labelledby="follow-up-heading">
-    <p class="eyebrow">다음 학습</p>
     <h2 id="follow-up-heading">후속 질문</h2>
 
     <QuestionState

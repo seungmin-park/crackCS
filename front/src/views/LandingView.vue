@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from "vue";
+import GradeMark from "@/components/GradeMark.vue";
 
 const landing = ref<HTMLElement>();
 let sectionObserver: IntersectionObserver | undefined;
@@ -47,48 +48,30 @@ onBeforeUnmount(() => {
     <div class="landing-wrap">
       <section class="hero">
         <div>
-          <p class="eyebrow">생각을 꺼내는 CS 학습, CrackCS</p>
           <h1>알고 있는 CS를,<span>설명할 수 있는 CS로.</span></h1>
           <p class="hero-lede">
             분명 아는 개념인데, 말로 설명하면 막히나요?<br />직접 답하고, 평가
             근거를 확인하고,<br />부족한 개념은 후속 질문으로 다시 풀어 보세요.
           </p>
           <RouterLink class="primary-button" to="/questions"
-            >문제 풀어보기 <span aria-hidden="true">↗</span></RouterLink
+            >문제 풀어보기</RouterLink
           >
           <p class="hero-note">
             학습 계정으로 시작해요 · 답변은 제출 후 저장돼요
           </p>
         </div>
-        <div class="preview-wrap" aria-label="답변 평가 화면 예시">
-          <article class="preview-window">
-            <header>
-              <span class="preview-brand">crackcs.</span
-              ><span class="difficulty-pill">답변 평가 예시</span>
-            </header>
-            <div class="preview-content">
-              <p class="eyebrow">운영체제 · 기본</p>
-              <h2>프로세스와 스레드는<br />어떻게 다른가요?</h2>
-              <p class="preview-answer">
-                프로세스는 독립된 메모리 공간을 갖고,<br />스레드는 프로세스
-                안에서 자원을 공유합니다.
-              </p>
-              <div class="preview-feedback">
-                <span class="difficulty-pill">개념별 피드백 예시</span>
-                <p>
-                  자원 공유의 차이를 잘 설명했어요.<br />스레드의 독립적인
-                  스택도 함께 설명해 볼까요?
-                </p>
-              </div>
-              <p class="hero-note">
-                실제 학습 기록이 아닌 화면 설명용 예시입니다.
-              </p>
-            </div>
-          </article>
-          <p class="preview-caption">
-            답변마다 붙는 개념별 피드백 <span>01 / 03</span>
-          </p>
-        </div>
+        <article class="sample-sheet" aria-label="답변 평가 화면 예시">
+          <GradeMark status="EVALUATED" verdict="PARTIALLY_CORRECT" animated />
+          <h2>프로세스와 스레드는 어떻게 다른가요?</h2>
+          <p class="answer-content">프로세스는 독립된 메모리 공간을 갖고, 스레드는 프로세스 안에서 자원을 공유합니다.</p>
+          <div class="sample-feedback">
+            <p>
+              자원 공유의 차이를 잘 설명했어요. 스레드의 독립적인 스택도 함께
+              설명해 볼까요?
+            </p>
+          </div>
+          <p class="hero-note">실제 학습 기록이 아닌 화면 설명용 예시입니다.</p>
+        </article>
       </section>
       <div class="proof-strip">
         <p><strong>25개 주제 260여 문항</strong> 공개</p>
@@ -99,7 +82,6 @@ onBeforeUnmount(() => {
       <section id="benefits" class="landing-section reveal">
         <header class="landing-section-heading">
           <div>
-            <p class="eyebrow">직접 써 보면 보이는 것</p>
             <h2>정답을 읽는 것만으로는<br />알 수 없던 나의 빈틈.</h2>
           </div>
           <p>
@@ -109,7 +91,6 @@ onBeforeUnmount(() => {
         </header>
         <div class="benefit-grid">
           <article class="benefit">
-            <span class="feature-number">01</span>
             <h3>설명이 막히는 지점을 발견해요</h3>
             <p>
               보기에서 정답을 찾는 대신, 개념을 내 언어로 풀어내며 이해를
@@ -117,14 +98,12 @@ onBeforeUnmount(() => {
             </p>
           </article>
           <article class="benefit">
-            <span class="feature-number">02</span>
             <h3>평가의 이유까지 확인해요</h3>
             <p>
               정답 여부와 함께 개념별 피드백과 참고 문서의 근거를 읽어요.
             </p>
           </article>
           <article class="benefit">
-            <span class="feature-number">03</span>
             <h3>다음에 공부할 것이 보여요</h3>
             <p>
               지식 지도에서 부족한 개념을 찾고, 그 개념의 후속 질문으로 학습을
@@ -134,7 +113,6 @@ onBeforeUnmount(() => {
         </div>
       </section>
       <section class="tagline">
-        <p class="eyebrow">조금씩, 내 것이 되는 지식</p>
         <h2>
           <span class="word">외운</span> <span class="word">문장보다,</span
           ><span class="tagline-line"
@@ -146,7 +124,6 @@ onBeforeUnmount(() => {
       <section class="landing-section reveal">
         <div class="landing-evidence">
           <div>
-            <p class="eyebrow">평가 근거</p>
             <h2>“왜 이런 평가인가요?”<br />근거에서 답을 찾아요.</h2>
             <p>
               평가 결과 옆에 개념별 판정과 근거가 된 참고 문서를 함께 보여줘요.
@@ -154,7 +131,6 @@ onBeforeUnmount(() => {
             </p>
           </div>
           <article class="source-example">
-            <span class="difficulty-pill">참고 근거 예시</span>
             <blockquote>
               “스레드는 코드와 힙을 공유하지만,<br />각자의 스택과 레지스터를
               가집니다.”
@@ -167,7 +143,6 @@ onBeforeUnmount(() => {
       <section id="faq" class="landing-section reveal">
         <header class="landing-section-heading">
           <div>
-            <p class="eyebrow">시작하기 전에</p>
             <h2>궁금한 점을 모았어요.</h2>
           </div>
         </header>
@@ -218,11 +193,10 @@ onBeforeUnmount(() => {
         </div>
       </section>
       <section class="final-cta reveal">
-        <p class="eyebrow">내 언어로 쌓는 CS</p>
         <h2>지금 아는 만큼, 첫 문장을 써 보세요.</h2>
         <p>완벽하지 않아도 괜찮아요.</p>
         <RouterLink class="primary-button" to="/questions"
-          >문제 풀어보기 <span aria-hidden="true">↗</span></RouterLink
+          >문제 풀어보기</RouterLink
         >
       </section>
     </div>

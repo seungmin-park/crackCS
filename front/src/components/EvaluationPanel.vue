@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import type { AnswerEvaluation, EvaluationVerdict } from "@/api/answers";
+import GradeMark from "@/components/GradeMark.vue";
 import { presentEvaluation } from "@/presentation/evaluationPresentation";
 
 const props = defineProps<{ evaluation: AnswerEvaluation }>();
@@ -43,8 +44,8 @@ const providerResponseRejected = computed(() => props.evaluation.failureReason =
     </template>
     <template v-else>
       <p class="eyebrow">평가 결과</p>
-      <h2>
-        {{ presentation.label }}<span v-if="evaluation.score !== null"> · {{ evaluation.score }}점</span>
+      <h2 class="grade-heading">
+        {{ presentation.label }}<template v-if="evaluation.score !== null"><span class="score-separator"> · </span><span class="grade-score">{{ evaluation.score }}점<svg viewBox="0 0 100 12" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><path d="M2 4C30 2 68 2 98 3M6 10C36 8 66 8 95 9" /></svg></span></template>
       </h2>
       <p v-if="evaluation.verdict === 'NEEDS_REVIEW'">
         근거가 충분하지 않아 사람의 검토가 필요합니다. 학습 상태에는 반영되지 않습니다.
@@ -52,6 +53,7 @@ const providerResponseRejected = computed(() => props.evaluation.failureReason =
       <p v-if="evaluation.feedback">{{ evaluation.feedback }}</p>
       <ul v-if="evaluation.concepts.length" class="concept-results">
         <li v-for="concept in evaluation.concepts" :key="concept.conceptId">
+          <span class="mark-slot"><GradeMark status="EVALUATED" :verdict="concept.verdict" /></span>
           <strong>{{ concept.conceptName }} · {{ labels[concept.verdict] }}</strong>
           <span v-if="concept.feedback">{{ concept.feedback }}</span>
         </li>
